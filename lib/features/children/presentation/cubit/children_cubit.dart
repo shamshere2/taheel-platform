@@ -20,4 +20,31 @@ class ChildrenCubit extends Cubit<ChildrenState> {
       emit(const ChildrenError('فشل تحميل بيانات الأطفال'));
     }
   }
+
+  Future<bool> addChild({
+    required String fullName,
+    required DateTime dateOfBirth,
+    required String gender,
+    required String diagnosisType,
+    required String diagnosisDetails,
+    required int specialistId,
+    required int parentId,
+  }) async {
+    try {
+      await repository.addChild(
+        fullName: fullName,
+        dateOfBirth: dateOfBirth,
+        gender: gender,
+        diagnosisType: diagnosisType,
+        diagnosisDetails: diagnosisDetails,
+        specialistId: specialistId,
+        parentId: parentId,
+      );
+      await loadChildren();
+      return true;
+    } catch (e) {
+      emit(ChildrenError('فشل إضافة الطفل: ${e.toString()}'));
+      return false;
+    }
+  }
 }

@@ -197,6 +197,18 @@ class DioClient {
         },
       ),
     );
+    // Response unwrap interceptor - unwraps {success, message, data, errors}
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onResponse: (response, handler) {
+          final raw = response.data;
+          if (raw is Map && raw['success'] != null && raw.containsKey('data')) {
+            response.data = raw['data'];
+          }
+          return handler.next(response);
+        },
+      ),
+    );
   }
 
   void _logError(DioException error) {

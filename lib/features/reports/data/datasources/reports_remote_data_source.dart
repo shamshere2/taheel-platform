@@ -1,10 +1,29 @@
 import 'package:taheal_platform/core/network/dio_client.dart';
 import '../models/report_details_model.dart';
+import '../../domain/models/report_model.dart';
 
 class ReportsRemoteDataSource {
   final DioClient dioClient;
 
   ReportsRemoteDataSource({required this.dioClient});
+
+  Future<List<ReportModel>> fetchReportsByChild(String childId) async {
+    try {
+      final response = await dioClient.get('/api/parent/children/$childId/reports');
+      final data = response.data;
+      
+      List<dynamic> items = [];
+      if (data is List) {
+        items = data;
+      } else if (data is Map<String, dynamic>) {
+        items = data['items'] ?? data['data'] ?? data['children'] ?? data['results'] ?? [];
+      }
+      
+      return items.map((e) => ReportModel.fromJson(Map<String, dynamic>.from(e))).toList();
+    } catch (e) {
+      rethrow;
+    }
+  }
 
   Future<ReportDetailsModel> getReportDetails(int reportId) async {
     try {

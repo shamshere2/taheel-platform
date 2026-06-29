@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:taheal_platform/core/storage/token_storage.dart';
 import 'package:taheal_platform/features/auth/presentation/pages/login_page.dart';
-import 'package:taheal_platform/features/dashboard/presentation/pages/parent_dashboard_page.dart';
 import 'package:taheal_platform/features/home/presentation/sections/features_header_card.dart';
 import 'package:taheal_platform/features/home/presentation/sections/features_list_section.dart';
 import 'package:taheal_platform/features/home/presentation/sections/footer_section.dart';
@@ -33,6 +34,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       curve: Curves.easeOut,
     );
     _fadeController.forward();
+    _checkExistingSession();
+  }
+
+  void _checkExistingSession() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final tokenStorage = context.read<TokenStorage>();
+      final token = tokenStorage.getToken();
+      final role = tokenStorage.getRole();
+      if (token != null && token.isNotEmpty) {
+        if (role == 'Parent' || role == 'parent') {
+          Navigator.of(context).pushReplacementNamed('/parent-dashboard');
+        } else if (role != null) {
+          Navigator.of(context).pushReplacementNamed('/dashboard');
+        } else {
+          Navigator.of(context).pushReplacementNamed('/parent-dashboard');
+        }
+      }
+    });
   }
 
   @override

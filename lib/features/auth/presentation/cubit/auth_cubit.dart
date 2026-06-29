@@ -26,7 +26,7 @@ class AuthCubit extends Cubit<AuthState> {
     emit(const AuthLoading());
     try {
       final response = await loginUseCase.call(email: email, password: password);
-      emit(AuthLoggedIn(response.token));
+      emit(AuthLoggedIn(response.token, role: response.role));
     } catch (error) {
       emit(AuthError(_formatError(error)));
     }

@@ -7,6 +7,8 @@ class ChildModel {
   final double progressPercentage;
   final String lastSession;
   final String? avatarUrl;
+  final int? specialistId;
+  final int? parentId;
 
   ChildModel({
     required this.id,
@@ -17,6 +19,8 @@ class ChildModel {
     required this.progressPercentage,
     required this.lastSession,
     this.avatarUrl,
+    this.specialistId,
+    this.parentId,
   });
 
   factory ChildModel.empty() {
@@ -42,6 +46,8 @@ class ChildModel {
       progressTitle: 'تطوير المهارات الحركية',
       progressPercentage: 75,
       lastSession: 'آخر جلسة منذ يومين',
+      specialistId: 2,
+      parentId: 3,
     );
   }
 }

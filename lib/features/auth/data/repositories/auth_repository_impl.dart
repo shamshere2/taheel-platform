@@ -22,6 +22,9 @@ class AuthRepositoryImpl implements AuthRepository {
       password: password,
     );
     await tokenStorage.saveToken(authResponse.token);
+    if (authResponse.role != null) {
+      await tokenStorage.saveRole(authResponse.role!);
+    }
     return authResponse;
   }
 

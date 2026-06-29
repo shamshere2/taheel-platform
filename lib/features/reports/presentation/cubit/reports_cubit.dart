@@ -7,10 +7,10 @@ class ReportsCubit extends Cubit<ReportsState> {
 
   ReportsCubit({required this.repository}) : super(const ReportsLoading());
 
-  Future<void> loadReports() async {
+  Future<void> loadReports(String childId) async {
     emit(const ReportsLoading());
     try {
-      final reports = await repository.fetchReports();
+      final reports = await repository.fetchReportsByChild(childId);
       if (reports.isEmpty) {
         emit(const ReportsEmpty());
         return;

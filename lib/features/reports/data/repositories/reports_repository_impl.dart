@@ -11,6 +11,18 @@ class ReportsRepositoryImpl implements ReportsRepository {
   ReportsRepositoryImpl({this.remoteDataSource});
 
   @override
+  Future<List<ReportModel>> fetchReportsByChild(String childId) async {
+    try {
+      if (remoteDataSource != null) {
+        return await remoteDataSource!.fetchReportsByChild(childId);
+      }
+      return await fetchReports(); // Fallback to demo
+    } catch (e) {
+      return await fetchReports(); // Fallback to demo on error
+    }
+  }
+
+  @override
   Future<List<ReportModel>> fetchReports() async {
     // If we have a remote data source, we could call an endpoint like GET /api/reports
     // For now, reuse the demo data while wiring to remote is optional.

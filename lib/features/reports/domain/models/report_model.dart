@@ -24,6 +24,59 @@ class ReportModel {
   }) : reportTitle = reportTitle ?? childName;
 
   String get reportDate => date;
+
+  factory ReportModel.fromJson(Map<String, dynamic> json) {
+    // Detect real API vs. nested formats
+    final id = json['id']?.toString() ?? '';
+    final childName = json['childName'] as String? ?? '';
+
+    // Date: prefer sessionDate, fallback to createdAt or date
+    String date = '';
+    final rawDate = json['sessionDate'] ?? json['createdAt'] ?? json['date'];
+    if (rawDate != null) {
+      try {
+        final dt = DateTime.parse(rawDate.toString());
+        date = '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+      } catch (_) {
+        date = rawDate.toString();
+      }
+    }
+
+    // therapistNotes: sessionObservations + progressAssessment
+    final observations = json['sessionObservations'] as String? ?? json['therapistNotes'] as String? ?? '';
+    final assessment = json['progressAssessment'] as String? ?? '';
+    final therapistNotes = [observations, assessment].where((s) => s.isNotEmpty).join('\n');
+
+    // recommendations
+    final recommendations = json['recommendationsForParents'] as String?
+        ?? json['recommendations'] as String?
+        ?? '';
+
+    // status: exerciseType or status field
+    final status = json['exerciseType'] as String?
+        ?? json['status'] as String?
+        ?? '';
+
+    // title
+    final reportTitle = json['reportTitle'] as String?
+        ?? json['exerciseType'] as String?
+        ?? 'تقرير التقدم';
+
+    return ReportModel(
+      id: id,
+      childName: childName,
+      reportTitle: reportTitle,
+      date: date,
+      status: status,
+      overallProgress: (json['overallProgress'] as num?)?.toDouble() ?? 0.0,
+      skills: (json['skills'] as List<dynamic>?)
+              ?.map((e) => SkillProgressModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+      therapistNotes: therapistNotes,
+      recommendations: recommendations,
+    );
+  }
 }
   // factory ReportModel.demo() {
   //   return ReportModel(

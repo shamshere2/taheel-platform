@@ -56,11 +56,19 @@ class ChildrenNavigation {
           (route) => false,
         );
       case 2:
-        Navigator.pushNamed(context, AppRoutes.reports);
+        Navigator.pushNamed(
+          context,
+          AppRoutes.reports,
+          arguments: selectedChild?.id ?? '1',
+        );
       case 3:
         openChildProfile(context, child: selectedChild);
       case 4:
-        Navigator.pushNamed(context, AppRoutes.rehabilitation);
+        Navigator.pushNamed(
+          context,
+          AppRoutes.rehabilitation,
+          arguments: int.tryParse(selectedChild?.id ?? '1') ?? 1,
+        );
     }
   }
 
@@ -81,11 +89,19 @@ class ChildrenNavigation {
       case 1:
         Navigator.pushNamed(context, AppRoutes.children);
       case 2:
-        Navigator.pushNamed(context, AppRoutes.reports);
+        Navigator.pushNamed(
+          context,
+          AppRoutes.reports,
+          arguments: selectedChild?.id ?? '1',
+        );
       case 3:
         openChildProfile(context, child: selectedChild);
       case 4:
-        Navigator.pushNamed(context, AppRoutes.rehabilitation);
+        Navigator.pushNamed(
+          context,
+          AppRoutes.rehabilitation,
+          arguments: int.tryParse(selectedChild?.id ?? '1') ?? 1,
+        );
     }
   }
 }

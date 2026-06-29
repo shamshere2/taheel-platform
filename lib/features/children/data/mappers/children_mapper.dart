@@ -23,6 +23,8 @@ class ChildrenMapper {
       progressPercentage: apiModel.progressPercentage ?? 0,
       lastSession: apiModel.lastSession ?? '',
       avatarUrl: apiModel.avatarUrl,
+      specialistId: apiModel.specialistId,
+      parentId: apiModel.parentId,
     );
   }
 

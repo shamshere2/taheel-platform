@@ -21,7 +21,13 @@ class AuthResponseModel extends AuthResponse {
       parent = ParentModel.fromJson(json['parent'] as Map<String, dynamic>);
     }
 
-    final role = json['role'] ?? json['data']?['role'] ?? 'parent';
-    return AuthResponseModel(token: token, role: role, parent: parent);
+    // Parse role from various possible field names
+    final role = json['role'] ??
+        json['userRole'] ??
+        json['data']?['role'] ??
+        json['data']?['userRole'] ??
+        'Parent';
+
+    return AuthResponseModel(token: token, role: role?.toString(), parent: parent);
   }
 }

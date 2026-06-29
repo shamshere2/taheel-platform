@@ -60,7 +60,8 @@ class AppRoutes {
           builder: (_) => ChildSessionsPage(child: child),
         );
       case reports:
-        return MaterialPageRoute(builder: (_) => const ReportsPage());
+        final childId = settings.arguments as String?;
+        return MaterialPageRoute(builder: (_) => ReportsPage(childId: childId ?? '1'));
       case reportDetails:
         final reportId = settings.arguments as int;
         return MaterialPageRoute(

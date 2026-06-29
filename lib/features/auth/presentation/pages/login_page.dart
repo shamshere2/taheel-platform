@@ -100,7 +100,13 @@ class _LoginPageState extends State<LoginPage>
             ).showSnackBar(SnackBar(content: Text(state.message)));
           }
           if (state is AuthLoggedIn) {
-            Navigator.of(context).pushReplacementNamed('/parent-dashboard');
+            final role = state.role?.toLowerCase() ?? 'parent';
+            if (role == 'parent') {
+              Navigator.of(context).pushReplacementNamed('/parent-dashboard');
+            } else {
+              // admin / therapist → dashboard
+              Navigator.of(context).pushReplacementNamed('/dashboard');
+            }
           }
         },
         child: Scaffold(

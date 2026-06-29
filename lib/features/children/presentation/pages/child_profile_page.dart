@@ -102,7 +102,11 @@ class _ChildProfilePageState extends State<ChildProfilePage> {
                       child: progress,
                       status: status,
                       onViewReports: () {
-                        Navigator.pushNamed(context, '/reports');
+                        Navigator.pushNamed(
+                          context,
+                          '/reports',
+                          arguments: child.id.toString(),
+                        );
                       },
                     ),
                   ),

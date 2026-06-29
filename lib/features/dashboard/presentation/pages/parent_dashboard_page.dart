@@ -8,6 +8,7 @@ import '../../../../shared/widgets/report_card.dart';
 import 'package:taheal_platform/features/children/models/child_model_extensions.dart';
 import 'package:taheal_platform/features/children/presentation/navigation/children_navigation.dart';
 import '../../../../shared/widgets/dashboard_bottom_nav_bar.dart';
+import 'package:taheal_platform/features/auth/presentation/cubit/auth_cubit.dart';
 import '../cubit/dashboard_cubit.dart';
 import '../cubit/dashboard_state.dart';
 
@@ -70,6 +71,15 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
             ),
           ),
           actions: [
+            IconButton(
+              icon: const Icon(Icons.logout),
+              color: AppColors.textPrimary,
+              onPressed: () async {
+                final navigator = Navigator.of(context);
+                await context.read<AuthCubit>().logout();
+                navigator.pushReplacementNamed('/');
+              },
+            ),
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 16),
               child: Stack(

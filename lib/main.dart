@@ -37,6 +37,9 @@ import 'features/dashboard/presentation/pages/parent_dashboard_page.dart';
 import 'features/children/presentation/pages/child_profile_page.dart';
 import 'features/children/presentation/pages/children_page.dart';
 import 'features/reports/presentation/pages/reports_page.dart';
+import 'features/reports/data/datasources/reports_remote_data_source.dart';
+import 'features/reports/data/repositories/reports_repository_impl.dart';
+import 'features/reports/domain/repositories/reports_repository.dart';
 import 'features/rehabilitation_plan/data/datasources/rehabilitation_plan_remote_data_source.dart';
 import 'features/rehabilitation_plan/data/repositories/rehabilitation_plan_repository_impl.dart';
 import 'features/rehabilitation_plan/domain/repositories/rehabilitation_plan_repository.dart';
@@ -65,8 +68,14 @@ Future<void> main() async {
   final dashboardRepository = DashboardRepositoryImpl(
     remoteDataSource: DashboardRemoteDataSource(dioClient: dioClient),
   );
+  final reportsRepository = ReportsRepositoryImpl(
+    remoteDataSource: ReportsRemoteDataSource(dioClient: dioClient),
+  );
   final rehabilitationPlanRepository = RehabilitationPlanRepositoryImpl(
-    remoteDataSource: RehabilitationPlanRemoteDataSource(dioClient: dioClient),
+    remoteDataSource: RehabilitationPlanRemoteDataSource(
+      dioClient: dioClient,
+      tokenStorage: tokenStorage,
+    ),
   );
 
   runApp(
@@ -74,6 +83,7 @@ Future<void> main() async {
       authRepository: authRepository,
       childrenRepository: childrenRepository,
       dashboardRepository: dashboardRepository,
+      reportsRepository: reportsRepository,
       rehabilitationPlanRepository: rehabilitationPlanRepository,
       tokenStorage: tokenStorage,
     ),
@@ -84,6 +94,7 @@ class TahealPlatformApp extends StatelessWidget {
   final AuthRepository authRepository;
   final ChildrenRepository childrenRepository;
   final DashboardRepository dashboardRepository;
+  final ReportsRepository reportsRepository;
   final RehabilitationPlanRepository rehabilitationPlanRepository;
   final TokenStorage tokenStorage;
 
@@ -92,6 +103,7 @@ class TahealPlatformApp extends StatelessWidget {
     required this.authRepository,
     required this.childrenRepository,
     required this.dashboardRepository,
+    required this.reportsRepository,
     required this.rehabilitationPlanRepository,
     required this.tokenStorage,
   });
@@ -104,6 +116,9 @@ class TahealPlatformApp extends StatelessWidget {
         RepositoryProvider<ChildrenRepository>.value(value: childrenRepository),
         RepositoryProvider<DashboardRepository>.value(
           value: dashboardRepository,
+        ),
+        RepositoryProvider<ReportsRepository>.value(
+          value: reportsRepository,
         ),
         RepositoryProvider<RehabilitationPlanRepository>.value(
           value: rehabilitationPlanRepository,
@@ -187,7 +202,11 @@ class TahealPlatformApp extends StatelessWidget {
               tokenStorage,
               initialTabIndex: 2,
             ),
-            '/reports': (_) => const ReportsPage(),
+            '/reports': (context) {
+              final args = ModalRoute.of(context)?.settings.arguments;
+              final childId = args is String ? args : '1';
+              return ReportsPage(childId: childId);
+            },
             '/rehabilitation-plan': (context) {
               final args = ModalRoute.of(context)?.settings.arguments;
               final childId = args is int ? args : 1;

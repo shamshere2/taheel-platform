@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:taheal_platform/core/constants/app_colors.dart';
+import 'package:taheal_platform/features/children/models/child_model.dart';
 import 'package:taheal_platform/features/children/presentation/navigation/children_navigation.dart';
 import 'package:taheal_platform/features/children/presentation/widgets/children_bottom_nav_bar.dart';
-import '../../data/repositories/reports_repository_impl.dart';
+import 'package:taheal_platform/features/reports/domain/repositories/reports_repository.dart';
 import '../../domain/usecases/get_report_details_usecase.dart';
 import '../cubit/report_details_cubit.dart';
 import '../cubit/reports_cubit.dart';
@@ -15,7 +16,8 @@ import '../widgets/report_card.dart';
 import '../widgets/reports_section_header.dart';
 
 class ReportsPage extends StatefulWidget {
-  const ReportsPage({super.key});
+  final String childId;
+  const ReportsPage({super.key, required this.childId});
 
   @override
   State<ReportsPage> createState() => _ReportsPageState();
@@ -23,12 +25,9 @@ class ReportsPage extends StatefulWidget {
 
 class _ReportsPageState extends State<ReportsPage> {
   int _selectedNavIndex = 2;
-  late ReportsRepositoryImpl _repository;
-
   @override
   void initState() {
     super.initState();
-    _repository = ReportsRepositoryImpl();
   }
 
   @override
@@ -38,7 +37,8 @@ class _ReportsPageState extends State<ReportsPage> {
       appBar: const ReportsAppBar(title: 'تأهيل', notificationCount: 3),
       body: BlocProvider(
         create: (context) =>
-            ReportsCubit(repository: _repository)..loadReports(),
+            ReportsCubit(repository: context.read<ReportsRepository>())
+              ..loadReports(widget.childId),
         child: BlocBuilder<ReportsCubit, ReportsState>(
           builder: (context, state) {
             if (state is ReportsLoading) {
@@ -75,7 +75,8 @@ class _ReportsPageState extends State<ReportsPage> {
                           return ReportCard(
                             report: items[index],
                             onViewTapped: () {
-                              final repository = ReportsRepositoryImpl();
+                              final repository = context
+                                  .read<ReportsRepository>();
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
@@ -126,6 +127,19 @@ class _ReportsPageState extends State<ReportsPage> {
   }
 
   void _navigateToTab(int index) {
-    ChildrenNavigation.handleChildrenBottomNav(context, index, activeIndex: 2);
+    ChildrenNavigation.handleChildrenBottomNav(
+      context,
+      index,
+      activeIndex: 2,
+      selectedChild: ChildModel(
+        id: widget.childId,
+        name: '',
+        age: 0,
+        status: '',
+        progressTitle: '',
+        progressPercentage: 0,
+        lastSession: '',
+      ),
+    );
   }
 }

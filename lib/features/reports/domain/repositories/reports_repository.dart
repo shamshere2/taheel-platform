@@ -3,6 +3,7 @@ import 'package:taheal_platform/features/reports/data/models/report_details_mode
 
 abstract class ReportsRepository {
   Future<List<ReportModel>> fetchReports();
+  Future<List<ReportModel>> fetchReportsByChild(String childId);
   Future<ReportModel> fetchReportById(String id);
   Future<ReportDetailsModel> getReportDetails(int reportId);
   Future<String> generatePdf(int reportId);

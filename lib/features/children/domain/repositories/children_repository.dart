@@ -22,4 +22,14 @@ abstract class ChildrenRepository {
   });
 
   Future<List<SessionCard>> fetchChildSessions(String childId);
+
+  Future<void> addChild({
+    required String fullName,
+    required DateTime dateOfBirth,
+    required String gender,
+    required String diagnosisType,
+    required String diagnosisDetails,
+    required int specialistId,
+    required int parentId,
+  });
 }

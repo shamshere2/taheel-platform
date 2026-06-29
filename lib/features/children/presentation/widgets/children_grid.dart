@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'add_child_card.dart';
-import 'empty_child_card.dart';
+import 'child_grid_card.dart';
+import '../../models/child_model.dart';
 
 class ChildrenGrid extends StatelessWidget {
   final VoidCallback onAddChildTap;
-  final int gridItemCount;
+  final List<ChildModel> children;
+  final ValueChanged<ChildModel> onChildTap;
 
   const ChildrenGrid({
     super.key,
     required this.onAddChildTap,
-    this.gridItemCount = 3,
+    required this.children,
+    required this.onChildTap,
   });
 
   @override
@@ -25,12 +28,16 @@ class ChildrenGrid extends StatelessWidget {
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
         ),
-        itemCount: gridItemCount,
+        itemCount: children.length + 1,
         itemBuilder: (context, index) {
           if (index == 0) {
             return AddChildCard(onTap: onAddChildTap);
           }
-          return const EmptyChildCard();
+          final child = children[index - 1];
+          return ChildGridCard(
+            child: child,
+            onTap: () => onChildTap(child),
+          );
         },
       ),
     );

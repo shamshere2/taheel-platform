@@ -12,8 +12,9 @@ class AuthLoading extends AuthState {
 
 class AuthLoggedIn extends AuthState {
   final String token;
+  final String? role;
 
-  const AuthLoggedIn(this.token);
+  const AuthLoggedIn(this.token, {this.role});
 }
 
 class AuthRegistered extends AuthState {
